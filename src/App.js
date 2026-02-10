@@ -1,15 +1,18 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useEffect } from "react";
 import axios from "axios";
 import TodoList from "./components/TodoList";
 import TodoInput from "./components/TodoInput";
 import Login from "./components/Login";
 import Register from "./components/Register";
+import ClickSpark from "./ClickSpark";
+import PixelBlast from "./PixelBlast";
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem("token") || null);
   const[newUser, setNewUser] = useState(true);
   const [loggedIn, setLoggedIn] = useState(token ? true : false);
+  const pixelBlastRef = useRef(null);
 
   const [theme, setTheme] = useState(() => {
     return localStorage.getItem("theme") || "light";
@@ -153,33 +156,116 @@ export default function App() {
     setLoggedIn(false);
     window.location.replace("/");
   }
+  const handlePixelBlastPointerDown = e => {
+    const container = pixelBlastRef.current;
+    if (!container) return;
+    const canvas = container.querySelector("canvas");
+    if (!canvas) return;
+    canvas.dispatchEvent(
+      new PointerEvent("pointerdown", {
+        clientX: e.clientX,
+        clientY: e.clientY,
+        bubbles: true
+      })
+    );
+  };
   if (!token) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-        <div className="w-full max-w-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-lg rounded-2xl p-6 mx-4">
-          <h1 className="text-2xl font-bold mb-6 text-center">
-            {newUser ? "Create Account" : "Welcome Back"}
-          </h1>
+      <ClickSpark
+        sparkColorLight="#111"
+        sparkColorDark="#fff"
+        sparkSize={10}
+        sparkRadius={15}
+        sparkCount={8}
+        duration={600}
+      >
+        <div
+          className="relative min-h-screen bg-gray-100 dark:bg-[#111418]"
+          onPointerDown={handlePixelBlastPointerDown}
+        >
+          <div style={{ position: "absolute", inset: 0, zIndex: 10 }}>
+            <PixelBlast
+              variant="square"
+              pixelSize={4}
+              color={theme === "light" ? "#0B1F3B" : "#B19EEF"}
+              containerRef={pixelBlastRef}
+              patternScale={2}
+              patternDensity={1}
+              pixelSizeJitter={0}
+              enableRipples
+              rippleSpeed={0.4}
+              rippleThickness={0.12}
+              rippleIntensityScale={1.5}
+              liquid={false}
+              liquidStrength={0.12}
+              liquidRadius={1.2}
+              liquidWobbleSpeed={5}
+              speed={0.5}
+              edgeFade={0.25}
+              transparent
+            />
+          </div>
+          <div className="relative z-20 min-h-screen flex items-center justify-center">
+            <div className="w-full max-w-md bg-white dark:bg-[#1A1F26] text-gray-900 dark:text-gray-100 shadow-lg rounded-2xl p-6 mx-4">
+              <h1 className="text-2xl font-bold mb-6 text-center">
+                {newUser ? "Create Account" : "Welcome Back"}
+              </h1>
 
-          {/* 1. Show Register or Login component based on newUser state */}
-          {newUser ? <Register /> : <Login />}
-           
-          {/* 2. Add a button to toggle newUser state (e.g. "Switch to Login") */}
-          <button
-            onClick={() => setNewUser(!newUser)}
-            className="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 button-press smooth-hover"
-          >
-            {newUser ? "Switch to Login" : "Switch to Register"}
-          </button>
+              {/* 1. Show Register or Login component based on newUser state */}
+              {newUser ? <Register /> : <Login />}
+              
+              {/* 2. Add a button to toggle newUser state (e.g. "Switch to Login") */}
+              <button
+                onClick={() => setNewUser(!newUser)}
+                className="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-all duration-300 ease-in-out transform hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 button-press smooth-hover"
+              >
+                {newUser ? "Switch to Login" : "Switch to Register"}
+              </button>
 
+            </div>
+          </div>
         </div>
-      </div>
+      </ClickSpark>
     );
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
-      <div className="w-full max-w-md bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 shadow-lg rounded-2xl p-6 mx-4">
+    <ClickSpark
+      sparkColorLight="#111"
+      sparkColorDark="#fff"
+      sparkSize={10}
+      sparkRadius={15}
+      sparkCount={8}
+      duration={600}
+    >
+    <div
+      className="relative min-h-screen bg-gray-100 dark:bg-[#111418]"
+      onPointerDown={handlePixelBlastPointerDown}
+    >
+      <div style={{ position: "absolute", inset: 0, zIndex: 10 }}>
+        <PixelBlast
+          variant="square"
+          pixelSize={4}
+          color={theme === "light" ? "#0B1F3B" : "#B19EEF"}
+          containerRef={pixelBlastRef}
+          patternScale={2}
+          patternDensity={1}
+          pixelSizeJitter={0}
+          enableRipples
+          rippleSpeed={0.4}
+          rippleThickness={0.12}
+          rippleIntensityScale={1.5}
+          liquid={false}
+          liquidStrength={0.12}
+          liquidRadius={1.2}
+          liquidWobbleSpeed={5}
+          speed={0.5}
+          edgeFade={0.25}
+          transparent
+        />
+      </div>
+      <div className="relative z-20 min-h-screen flex items-center justify-center">
+        <div className="w-full max-w-md bg-white dark:bg-[#1A1F26] text-gray-900 dark:text-gray-100 shadow-lg rounded-2xl p-6 mx-4">
         <h1 className="text-2xl font-bold mb-6 text-center">To-Do List</h1>
 
         <TodoInput addTodo={addTodo} />
@@ -295,7 +381,9 @@ export default function App() {
               Logout
             </button>
         </div>
+        </div>
       </div>
     </div>
+    </ClickSpark>
   );
 }
