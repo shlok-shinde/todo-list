@@ -9,9 +9,8 @@ import ClickSpark from "./ClickSpark";
 import PixelBlast from "./PixelBlast";
 
 export default function App() {
-  const [token, setToken] = useState(localStorage.getItem("token") || null);
-  const[newUser, setNewUser] = useState(true);
-  const [loggedIn, setLoggedIn] = useState(token ? true : false);
+  const [token] = useState(localStorage.getItem("token") || null);
+  const [newUser, setNewUser] = useState(true);
   const pixelBlastRef = useRef(null);
 
   const [theme, setTheme] = useState(() => {
@@ -45,7 +44,6 @@ export default function App() {
     const getTodos = async () => {
       try {
         if (token) {
-        setLoggedIn(true);
         const res = await axios.get("/api/todos", {
           headers: {
             "x-auth-token": token
@@ -53,12 +51,10 @@ export default function App() {
         })
         setTodos(res.data);
         } else {
-          setLoggedIn(false);
           setTodos([]);
         }
       } catch (err) {
         console.log(err);
-        setLoggedIn(false);
         setTodos([]);
       }
     }
@@ -122,7 +118,7 @@ export default function App() {
 
   const deleteTodo = async (id) => {
     try {
-      const res = await axios.delete(`/api/todos/${id}`, getConfig());
+      await axios.delete(`/api/todos/${id}`, getConfig());
       setTodos(todos.filter((todo) => todo._id !== id));
     } catch (err) {
       console.log(err);
@@ -153,7 +149,6 @@ export default function App() {
   };
   const handleLogout = () => {
     localStorage.removeItem("token");
-    setLoggedIn(false);
     window.location.replace("/");
   }
   const handlePixelBlastPointerDown = e => {

@@ -6,7 +6,6 @@ export default function TodoInput({ addTodo }) {
   const [deadline, setDeadline] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
-  const [isFocused, setIsFocused] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,14 +26,6 @@ export default function TodoInput({ addTodo }) {
     setShowDetails(!showDetails);
   };
 
-  const handleFocus = () => {
-    setIsFocused(true);
-  };
-
-  const handleBlur = () => {
-    setIsFocused(false);
-  };
-
   return (
     <div className="animate-fade-in">
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -45,8 +36,6 @@ export default function TodoInput({ addTodo }) {
             type="text"
             value={task}
             onChange={(e) => setTask(e.target.value)}
-            onFocus={handleFocus}
-            onBlur={handleBlur}
             placeholder="Add a new task..."
             className="flex-1 px-3 py-2 rounded-lg border border-gray-300 
                        dark:border-gray-600 
@@ -103,8 +92,6 @@ export default function TodoInput({ addTodo }) {
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              onFocus={handleFocus}
-              onBlur={handleBlur}
               placeholder="Add a description (optional)..."
               rows="2"
               className="w-full px-2 py-2 rounded-lg border border-gray-300 
@@ -127,8 +114,6 @@ export default function TodoInput({ addTodo }) {
                 type="datetime-local"
                 value={deadline}
                 onChange={(e) => setDeadline(e.target.value)}
-                onFocus={handleFocus}
-                onBlur={handleBlur}
                 className="w-[85%] px-3 py-2 rounded-lg border border-gray-300 
                            dark:border-gray-600 
                            bg-white dark:bg-gray-700 
